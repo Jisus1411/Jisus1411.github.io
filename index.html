@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jesús Alberto Nova Ramírez | Java & PL/SQL Backend Developer</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --primary: #1c2838;
+      --accent: #2c4c70;
+      --text: #2d343c;
+      --muted: #5c6875;
+      --border: #e2e8f0;
+      --tag-bg: #eef2f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      letter-spacing: 0.3px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 6px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-role {
+      font-size: 1.15rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-summary {
+      max-width: 780px;
+      margin-bottom: 1.75rem;
+      color: var(--text);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Projects Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .card ul {
+      padding-left: 1.15rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.93rem;
+    }
+
+    .card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: auto;
+    }
+
+    .tag {
+      background-color: var(--tag-bg);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.35rem;
+    }
+
+    .skill-box h4 {
+      color: var(--primary);
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+    }
+
+    /* Experience & Education */
+    .timeline-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-header h3 {
+      color: var(--primary);
+      font-size: 1.12rem;
+    }
+
+    .timeline-date {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .timeline-card ul {
+      padding-left: 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .timeline-card li {
+      margin-bottom: 0.55rem;
+    }
+
+    /* Contact / Footer */
+    .contact-box {
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .contact-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-links a {
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 1.75rem 1.25rem;
+      }
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">JESÚS NOVA</div>
+      <nav>
+        <ul>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#habilidades">Habilidades</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#formacion">Formación</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-subtitle">Montería, Córdoba, Colombia</div>
+      <h1>Jesús Alberto Nova Ramírez</h1>
+      <div class="hero-role">Java &amp; PL/SQL Backend Developer &bull; Systems Analyst</div>
+      <p class="hero-summary">
+        Desarrollador Backend y Analista de Sistemas con experiencia en análisis de software, gestión de datos operacionales y optimización de procesos. Especializado en desarrollo de APIs REST con Java y Spring Boot 3, programación SQL/PL/SQL sobre bases de datos relacionales (Oracle, MySQL, PostgreSQL), scripting en Linux, contenedores Docker, automatización con n8n y arquitectura en Oracle Cloud Infrastructure (OCI).
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/Jisus1411" target="_blank" rel="noopener" class="btn btn-primary">Ver GitHub</a>
+        <a href="https://www.linkedin.com/in/jesus-alberto-nova-ramirez-138048376" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        <a href="mailto:jnovar86@gmail.com" class="btn btn-outline">jnovar86@gmail.com</a>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos">
+      <h2 class="section-title">Proyectos Destacados</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <div class="card-meta">Marzo 2026 &bull; Backend &amp; Bases de Datos</div>
+            <h3>ForumHub — API REST &amp; Gestión Relacional de Datos</h3>
+            <ul>
+              <li>Diseño e implementación del modelo Entidad-Relación en MySQL gestionado con migraciones en Flyway para el control de versiones del esquema.</li>
+              <li>Desarrollo de validaciones de integridad, seguridad con Spring Security/JWT y controladores REST documentados con OpenAPI/Swagger.</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot 3</span>
+            <span class="tag">Spring Security / JWT</span>
+            <span class="tag">JPA / Hibernate</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Flyway</span>
+            <span class="tag">Swagger</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="card-meta">Agosto 2026 &bull; Cloud &amp; Automatización</div>
+            <h3>FinanceAI — Integración de Nube &amp; Automatización</h3>
+            <ul>
+              <li>Despliegue de arquitectura backend conectada a Oracle Cloud Infrastructure (OCI).</li>
+              <li>Integración de flujos de automatización inteligente con n8n ejecutados en entornos contenerizados con Docker.</li>
+            </ul>
+          </div>
+          <div class="tags">
+            <span class="tag">Oracle Cloud (OCI)</span>
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">n8n</span>
+            <span class="tag">Docker</span>
+            <span class="tag">REST APIs</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Habilidades -->
+    <section id="habilidades">
+      <h2 class="section-title">Stack Tecnológico &amp; Competencias</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h4>Bases de Datos &amp; PL/SQL</h4>
+          <div class="tags">
+            <span class="tag">Oracle Database</span>
+            <span class="tag">SQL</span>
+            <span class="tag">PL/SQL</span>
+            <span class="tag">Stored Procedures</span>
+            <span class="tag">Triggers &amp; Cursors</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Modelado ER</span>
+            <span class="tag">Flyway</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h4>Backend &amp; Scripting</h4>
+          <div class="tags">
+            <span class="tag">Java (POO, Streams)</span>
+            <span class="tag">Spring Boot 3</span>
+            <span class="tag">Spring Data JPA</span>
+            <span class="tag">RESTful APIs</span>
+            <span class="tag">Clean Architecture</span>
+            <span class="tag">Bash / Shell Linux</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h4>DevOps, Cloud &amp; Tools</h4>
+          <div class="tags">
+            <span class="tag">Oracle Cloud (OCI)</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Workflows n8n</span>
+            <span class="tag">Git / GitHub</span>
+            <span class="tag">Postman</span>
+            <span class="tag">OpenAPI / Swagger</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h4>Soporte &amp; Operaciones</h4>
+          <div class="tags">
+            <span class="tag">Soporte de Software</span>
+            <span class="tag">Diagnóstico de Fallas</span>
+            <span class="tag">Integridad de Datos</span>
+            <span class="tag">Gestión de SLAs (98%)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiencia -->
+    <section id="experiencia">
+      <h2 class="section-title">Experiencia Profesional</h2>
+      <div class="timeline-card">
+        <div class="timeline-header">
+          <h3>Konecta Colombia — Analista de Soporte Operativo, Software &amp; Gestión de Datos</h3>
+          <span class="timeline-date">Septiembre 2022 – Actualidad</span>
+        </div>
+        <ul>
+          <li><strong>Análisis y Desarrollo SQL/PL/SQL:</strong> Consulta, estructuración y manipulación de bases de datos relacionales usando SQL y PL/SQL para validación de integridad de datos y generación de reportes operativos.</li>
+          <li><strong>Diagnóstico de Software &amp; Soporte:</strong> Detección, reporte y resolución de más de 30 fallas preexistentes en software interno y consultas de bases de datos, reduciendo en un 15% las incidencias reincidentes.</li>
+          <li><strong>Scripting &amp; Automatización:</strong> Ejecución de comandos Shell/Terminal Linux y flujos automatizados para optimizar tareas recurrentes, disminuyendo en un 20% el tiempo de ciclo en requerimientos operativos.</li>
+          <li><strong>Atención &amp; Servicio:</strong> Gestión de soporte técnico y atención directa a requerimientos bajo estándares de calidad, manteniendo un cumplimiento continuo del 98% en SLAs.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Formación y Certificaciones -->
+    <section id="formacion">
+      <h2 class="section-title">Formación Académica &amp; Certificaciones</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <div class="card-meta">2026 – Presente</div>
+            <h3>Pregrado en Ingeniería de Software</h3>
+            <p>Formación universitaria en curso enfocada en ingeniería de software, arquitectura de sistemas, algoritmos y desarrollo de aplicaciones empresariales.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-meta">Certificaciones &amp; Especializaciones (2026)</div>
+            <h3>Credenciales Técnicas</h3>
+            <ul>
+              <li><strong>Oracle Cloud Infrastructure 2025 Foundations Associate (1Z0-1085-25):</strong> Certificado oficial Oracle CertView (Puntaje: 90% – Junio 2026).</li>
+              <li><strong>Especialización Back-End Java &amp; SQL/Databases:</strong> Oracle Next Education (ONE) / Alura LATAM (+200 horas – Agosto 2026).</li>
+              <li><strong>Redes, Protocolos y Terminal/Shell Linux:</strong> Formación en diagnóstico y administración por consola (2026).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto">
+      <div class="contact-box">
+        <div>
+          <h2>¿Conversamos sobre un proyecto o vacante?</h2>
+          <p>Disponible para oportunidades en desarrollo backend, bases de datos y análisis de sistemas.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:jnovar86@gmail.com">jnovar86@gmail.com</a>
+          <a href="tel:+573112738599">+57 311 273 8599</a>
+          <a href="https://www.linkedin.com/in/jesus-alberto-nova-ramirez-138048376" target="_blank" rel="noopener">linkedin.com/in/jesus-alberto-nova-ramirez-138048376</a>
+          <a href="https://github.com/Jisus1411" target="_blank" rel="noopener">github.com/Jisus1411</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Jesús Alberto Nova Ramírez &bull; Montería, Córdoba, Colombia
+  </footer>
+
+</body>
+</html>
